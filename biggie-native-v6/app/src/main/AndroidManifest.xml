@@ -7,4 +7,5 @@
 <application android:label="Biggie Nova 0.6" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
 <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
 <service android:name=".NovaService" android:foregroundServiceType="connectedDevice" android:exported="false"/>
+<provider android:name=".LogProvider" android:authorities="com.biggie.novasync.logs" android:exported="false" android:grantUriPermissions="true"/>
 </application></manifest>
