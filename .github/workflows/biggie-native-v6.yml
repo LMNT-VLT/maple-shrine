@@ -1,0 +1,29 @@
+name: Biggie Nova Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'biggie-native-v6/**'
+      - '.github/workflows/biggie-native-v6.yml'
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Assemble debug APK
+        working-directory: biggie-native-v6
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Biggie-Nova-v0.6
+          path: biggie-native-v6/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
